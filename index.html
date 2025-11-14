@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS — Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>SOS — Game (Tic Tac Toe style)</h1>
+            <p class="tag">Pilih huruf, buat "SOS" secara horizontal, vertikal, atau diagonal.</p>
+        </header>
+
+        <section class="controls">
+            <div class="left">
+                <label for="size">Grid:</label>
+                <select id="size">
+                    <option value="3">3 x 3</option>
+                    <option value="4">4 x 4</option>
+                    <option value="5">5 x 5</option>
+                </select>
+
+                <div class="letter-picker">
+                    <button id="pickS" class="pick active">S</button>
+                    <button id="pickO" class="pick">O</button>
+                </div>
+            </div>
+
+            <div class="center">
+                <div class="status">
+                    <div>Giliran: <span id="current">Player 1 (S)</span></div>
+                    <div class="message" id="message">Mulai permainan!</div>
+                </div>
+            </div>
+
+            <div class="right">
+                    <div class="scores">
+                        <div>
+                            <label>Nama:</label>
+                            <input id="player1Name" placeholder="Player 1" value="Player 1">
+                            <strong>Skor:</strong> <span id="score0">0</span>
+                        </div>
+                        <div>
+                            <label>Nama:</label>
+                            <input id="player2Name" placeholder="Player 2 / AI" value="Player 2">
+                            <strong>Skor:</strong> <span id="score1">0</span>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <label class="vsai">
+                            <input type="checkbox" id="vsAI"> Main lawan AI
+                        </label>
+                        <select id="aiDifficulty" title="AI Difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                        <label for="startPlayer">Mulai oleh:</label>
+                        <select id="startPlayer">
+                            <option value="p1">Player 1</option>
+                            <option value="p2">Player 2 / AI</option>
+                        </select>
+                        <button id="startGame">Start Game</button>
+                        <button id="soundToggle">Suara: On</button>
+                        <button id="undo">Undo</button>
+                        <button id="restart">Restart</button>
+                    </div>
+            </div>
+        </section>
+
+        <section class="board-wrap">
+            <div id="board" class="board" aria-label="SOS board"></div>
+        </section>
+
+        <section class="extras">
+            <div class="highscores">
+                <h3>High Scores</h3>
+                <ol id="hsList"></ol>
+                <div class="hs-actions"><button id="clearHS">Clear High Scores</button></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <small>Interaktif — Buat sebanyak mungkin "SOS" dan kumpulkan poin.</small>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

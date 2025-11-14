@@ -1,0 +1,68 @@
+:root{
+    --bg:#0f1724;
+    --panel:#0b1220;
+    --accent:#ff6b6b;
+    --accent-2:#6be7ff;
+    --muted:#aab3c0;
+    --card:#0f172b;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,system-ui,Arial;background:linear-gradient(180deg,#071027 0%, #071834 60%);color:#e6eef6}
+.container{max-width:980px;margin:28px auto;padding:20px}
+.header h1{margin:0;font-size:28px;letter-spacing:0.4px}
+.tag{margin:6px 0 18px;color:var(--muted)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.controls .left{display:flex;align-items:center;gap:10px}
+.controls label{color:var(--muted)}
+#size{background:transparent;color:inherit;padding:6px;border:1px solid rgba(255,255,255,0.06);border-radius:6px}
+.letter-picker{display:flex;gap:8px;margin-left:8px}
+.pick{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:#fff;font-weight:700;cursor:pointer;transition:transform .12s ease, box-shadow .12s}
+.pick:hover{transform:translateY(-2px)}
+.pick.active{box-shadow:0 6px 20px rgba(107,231,255,0.08);border-color:var(--accent-2)}
+.status{ text-align:center }
+.message{color:var(--accent-2);margin-top:6px}
+.scores{display:flex;flex-direction:column;gap:6px;color:var(--muted);text-align:right}
+.actions{display:flex;gap:8px;margin-top:8px}
+.actions button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+.board-wrap{margin-top:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.board{display:grid;gap:10px;max-width:720px;margin:0 auto}
+.cell{aspect-ratio:1/1;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#dff7ff;cursor:pointer;transition:transform .12s ease, background .18s}
+.cell:hover{transform:translateY(-6px)}
+.cell.filled{cursor:default;opacity:0.95}
+.cell.highlight{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#051018;box-shadow:0 10px 30px rgba(0,0,0,0.45);transform:scale(1.06)}
+.footer{margin-top:14px;color:var(--muted);text-align:center}
+
+/* Extra UI */
+.vsai{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+#aiDifficulty{background:transparent;color:inherit;padding:6px;border:1px solid rgba(255,255,255,0.04);border-radius:6px}
+#soundToggle{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+.extras{margin-top:16px;display:flex;justify-content:center}
+.highscores{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;color:var(--muted);width:320px}
+.highscores h3{margin:0 0 8px 0;color:var(--accent-2)}
+.highscores ol{margin:0;padding-left:18px}
+.hs-actions{margin-top:8px;text-align:right}
+.hs-actions button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:6px;color:var(--muted);cursor:pointer}
+
+/* player name inputs and start */
+input[id^="player"]{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:6px;color:inherit;margin-left:6px}
+#startPlayer{background:transparent;color:inherit;padding:6px;border:1px solid rgba(255,255,255,0.04);border-radius:6px;margin-left:6px}
+#startGame{background:linear-gradient(180deg, rgba(107,231,255,0.06), rgba(255,255,255,0.01));border:1px solid rgba(107,231,255,0.08);padding:6px 8px;border-radius:8px;color:#051018;cursor:pointer;margin-left:6px}
+
+/* animations */
+@keyframes pop{
+  0%{transform:scale(.85);opacity:0}
+  60%{transform:scale(1.07);opacity:1}
+  100%{transform:scale(1)}
+}
+.cell.pulse{animation:pop .36s ease}
+
+/* confetti simple */
+.confetti-piece{position:fixed;width:10px;height:14px;opacity:0.95;border-radius:2px;will-change:transform;z-index:9999}
+
+
+/* Responsive */
+@media (max-width:620px){
+  .controls{flex-direction:column;align-items:stretch}
+  .scores{text-align:left}
+}
